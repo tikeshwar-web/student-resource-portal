@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub - Student Resource Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 
+    ===============================================
+    STUDYHUB - STUDENT RESOURCE PORTAL
+    ===============================================
+    
+    A sleek black and white student resource portal with 10 categorized 
+    educational websites and user registration functionality.
+    
+    FEATURES:
+    - 10 Categorized Resources: Programming, Engineering, and General education websites
+    - Modern Black & White Design: Clean, professional interface
+    - User Registration: Form for students to subscribe for updates
+    - Search & Filter: Find resources by category or keyword
+    - Responsive Design: Works on all devices
+    - Direct Links: One-click access to educational resources
+    
+    TECHNOLOGIES USED:
+    - HTML5
+    - CSS3 (with CSS Variables and Flexbox/Grid)
+    - JavaScript (ES6+)
+    - Font Awesome Icons
+    
+    RESOURCES INCLUDED:
+    
+    Programming:
+    - W3Schools
+    - TutorialsPoint
+    - Guru99
+    - BeginnersBook
+    - CodeProject
+    
+    Engineering:
+    - Electronics For You
+    - Circuit Today
+    - Analog Devices
+    
+    General:
+    - PDF Drive
+    - Free Video Lectures
+    
+    HOW TO USE:
+    1. Open index.html in your browser
+    2. Browse resources by category or use the search function
+    3. Fill out the registration form to get updates
+    
+    LICENSE:
+    This project is open source and available under the MIT License.
+    -->
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #000000;
+            --secondary: #333333;
+            --accent: #ffffff;
+            --light: #f5f5f5;
+            --dark: #111111;
+            --gray: #888888;
+            --border: #e0e0e0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 50%, #e0e0e0 100%);
+            min-height: 100vh;
+            color: var(--primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--accent);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .resources-section {
+            background: var(--accent);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+        }
+
+        .category-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .category-btn {
+            padding: 8px 20px;
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: var(--primary);
+            color: var(--accent);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .resource-card {
+            background: var(--accent);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .card-description {
+            margin-bottom: 20px;
+            flex-grow: 1;
+            color: var(--secondary);
+        }
+
+        .visit-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: var(--accent);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 2px solid var(--primary);
+        }
+
+        .visit-btn:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .update-form {
+            background: var(--accent);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: var(--gray);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: var(--accent);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .stats-card {
+            background: var(--accent);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        .stats-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .search-box {
+            max-width: 100%;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 1rem;
+            padding-left: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box input::placeholder {
+            color: var(--gray);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: var(--primary);
+            color: var(--accent);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>StudyHub</span>
+            </div>
+            <h1>Student Resource Portal</h1>
+            <p class="tagline">Your gateway to free educational content. Access textbooks, tutorials, courses and more from top platforms.</p>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search for resources...">
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <section class="resources-section">
+                <h2 class="section-title">
+                    <i class="fas fa-book-open"></i>
+                    Learning Resources
+                </h2>
+                
+                <div class="category-filters">
+                    <button class="category-btn active" data-category="all">All Resources</button>
+                    <button class="category-btn" data-category="programming">Programming</button>
+                    <button class="category-btn" data-category="engineering">Engineering</button>
+                    <button class="category-btn" data-category="general">General</button>
+                </div>
+                
+                <div class="resources-grid" id="resourcesGrid">
+                    <!-- Resource cards will be generated by JavaScript -->
+                </div>
+            </section>
+            
+            <aside class="sidebar">
+                <div class="update-form">
+                    <h2 class="section-title">
+                        <i class="fas fa-bell"></i>
+                        Stay Updated
+                    </h2>
+                    <p style="color: var(--secondary); margin-bottom: 20px;">Submit your details to get notified about new resources and updates.</p>
+                    
+                    <form id="updateForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="course">Course/Stream</label>
+                            <input type="text" id="course" class="form-control" placeholder="e.g. Computer Science" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="year">Academic Year</label>
+                            <select id="year" class="form-control" required>
+                                <option value="" disabled selected>Select your year</option>
+                                <option value="1st">1st Year</option>
+                                <option value="2nd">2nd Year</option>
+                                <option value="3rd">3rd Year</option>
+                                <option value="4th">4th Year</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Subscribe for Updates</button>
+                    </form>
+                </div>
+                
+                <div class="stats-card">
+                    <h2 class="stats-title">
+                        <i class="fas fa-chart-bar"></i>
+                        Portal Statistics
+                    </h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">10+</div>
+                            <div class="stat-label">Resources</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">5K+</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label">Free Access</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">24/7</div>
+                            <div class="stat-label">Available</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+        
+        <footer>
+            <p>© 2025 StudyHub - Student Resource Portal | Designed for Students by Students</p>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">
+        Thank you for subscribing! You'll receive updates soon.
+    </div>
+
+    <script>
+        // Resource data
+        const resources = [
+            {
+                title: "W3Schools",
+                description: "The world's largest web developer site with tutorials and references for web development languages.",
+                url: "https://www.w3schools.com",
+                category: "programming",
+                icon: "fas fa-code"
+            },
+            {
+                title: "TutorialsPoint",
+                description: "A premium resource for tutorials on various computer science and programming topics.",
+                url: "https://www.tutorialspoint.com",
+                category: "programming",
+                icon: "fas fa-laptop-code"
+            },
+            {
+                title: "PDF Drive",
+                description: "Search and download PDF books for free. A vast collection of eBooks across all subjects.",
+                url: "https://www.pdfdrive.net",
+                category: "general",
+                icon: "fas fa-book"
+            },
+            {
+                title: "Electronics For You",
+                description: "A premier magazine and portal for electronics enthusiasts, students and engineers.",
+                url: "https://www.electronicsforu.com",
+                category: "engineering",
+                icon: "fas fa-microchip"
+            },
+            {
+                title: "Guru99",
+                description: "Learn programming, testing, and software development with free quality tutorials.",
+                url: "https://www.guru99.com",
+                category: "programming",
+                icon: "fas fa-gem"
+            },
+            {
+                title: "Free Video Lectures",
+                description: "Access free video lectures from top universities and institutions worldwide.",
+                url: "https://www.freevideolectures.com",
+                category: "general",
+                icon: "fas fa-video"
+            },
+            {
+                title: "Circuit Today",
+                description: "Electronics projects, circuits, diagrams and tutorials for engineering students.",
+                url: "https://www.circuitstoday.com",
+                category: "engineering",
+                icon: "fas fa-bolt"
+            },
+            {
+                title: "BeginnersBook",
+                description: "Tutorials for beginners in programming languages like Java, C, C++ and more.",
+                url: "https://www.beginnersbook.com",
+                category: "programming",
+                icon: "fas fa-book-open"
+            },
+            {
+                title: "CodeProject",
+                description: "Free source code and tutorials for software developers and architects.",
+                url: "https://www.codeproject.com",
+                category: "programming",
+                icon: "fas fa-project-diagram"
+            },
+            {
+                title: "Analog Devices",
+                description: "Technical resources, design tools and engineering content for electronics.",
+                url: "https://www.analog.com",
+                category: "engineering",
+                icon: "fas fa-cogs"
+            }
+        ];
+
+        // DOM elements
+        const resourcesGrid = document.getElementById('resourcesGrid');
+        const searchInput = document.getElementById('searchInput');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const updateForm = document.getElementById('updateForm');
+        const notification = document.getElementById('notification');
+
+        // Display resources
+        function displayResources(resourcesToShow) {
+            resourcesGrid.innerHTML = '';
+            
+            if (resourcesToShow.length === 0) {
+                resourcesGrid.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; padding: 40px; color: var(--secondary);">No resources found matching your criteria.</p>';
+                return;
+            }
+            
+            resourcesToShow.forEach(resource => {
+                const card = document.createElement('div');
+                card.className = 'resource-card';
+                card.setAttribute('data-category', resource.category);
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="${resource.icon}"></i>
+                        </div>
+                        <h3 class="card-title">${resource.title}</h3>
+                    </div>
+                    <p class="card-description">${resource.description}</p>
+                    <a href="${resource.url}" target="_blank" class="visit-btn">
+                        Visit Site <i class="fas fa-external-link-alt"></i>
+                    </a>
+                `;
+                
+                resourcesGrid.appendChild(card);
+            });
+        }
+
+        // Filter resources by category
+        function filterResources(category) {
+            if (category === 'all') {
+                return resources;
+            }
+            return resources.filter(resource => resource.category === category);
+        }
+
+        // Search resources
+        function searchResources(query) {
+            return resources.filter(resource => 
+                resource.title.toLowerCase().includes(query.toLowerCase()) || 
+                resource.description.toLowerCase().includes(query.toLowerCase())
+            );
+        }
+
+        // Show notification
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Event listeners for category buttons
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const category = btn.getAttribute('data-category');
+                const filteredResources = filterResources(category);
+                displayResources(filteredResources);
+            });
+        });
+
+        // Event listener for search input
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.trim();
+            const activeCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
+            
+            let resourcesToShow = resources;
+            
+            // Apply category filter
+            if (activeCategory !== 'all') {
+                resourcesToShow = filterResources(activeCategory);
+            }
+            
+            // Apply search filter
+            if (query) {
+                resourcesToShow = searchResources(query);
+            }
+            
+            displayResources(resourcesToShow);
+        });
+
+        // Form submission handler
+        updateForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const course = document.getElementById('course').value;
+            const year = document.getElementById('year').value;
+            
+            // Show success notification
+            showNotification(`Thank you, ${name}! You've been subscribed for ${course} updates.`);
+            
+            // Reset the form
+            updateForm.reset();
+        });
+
+        // Initial display
+        displayResources(resources);
+    </script>
+</body>
+</html>
